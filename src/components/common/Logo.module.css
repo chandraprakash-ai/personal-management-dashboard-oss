@@ -1,0 +1,33 @@
+.logoGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandTitle {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-primary, #111827);
+  letter-spacing: -0.02em;
+}
+
+.logoSquare {
+  width: 28px;
+  height: 28px;
+  background-color: #111827;
+  border-radius: 7px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.logoSquare::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border: 2px solid #f3f4f6;
+  border-radius: 50%;
+}

@@ -1,0 +1,116 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.beacon {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--brand-color, #3368A0);
+  cursor: pointer;
+  z-index: 10;
+  border: 2px solid #ffffff;
+}
+
+.beacon::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background-color: var(--brand-color, #3368A0);
+  opacity: 0.75;
+  animation: beaconPulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes beaconPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  background: #111827;
+  color: #ffffff;
+  padding: 14px;
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+  animation: fadeIn 180ms ease;
+}
+
+.popover::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #111827 transparent transparent transparent;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.popoverTitle {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.popoverText {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.popoverFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.gotItBtn {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--brand-color, #3368A0);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.gotItBtn:hover {
+  background: var(--brand-color-hover, #275382);
+}

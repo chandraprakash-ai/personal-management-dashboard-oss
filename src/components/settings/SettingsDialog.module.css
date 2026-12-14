@@ -1,0 +1,746 @@
+/* ==========================================================================
+   Todoist-Style Settings Dialog & Page (Exact Match to Reference Image 1)
+   ========================================================================== */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalWindow {
+  width: 1060px;
+  max-width: calc(100vw - 48px);
+  height: 680px;
+  max-height: calc(100vh - 48px);
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.18), 0 8px 24px -4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  animation: scaleUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modalWindow::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Page mode (when rendered at /settings without modal overlay) */
+.pageWindow {
+  width: 1060px;
+  max-width: calc(100vw - 48px);
+  height: 680px;
+  max-height: calc(100vh - 48px);
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  overflow: hidden;
+  margin: 0 auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.pageWindow::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   Left Navigation Sidebar
+   ========================================================================== */
+.leftSidebar {
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+  background: var(--bg-sidebar, #fcfbf9);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.leftSidebar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.settingsTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  padding-left: 6px;
+  letter-spacing: -0.01em;
+}
+
+.searchContainer {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 34px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0 10px 0 32px;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.searchInput:focus {
+  border-color: var(--brand-color, #e25c43);
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.tabsList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.tabItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 400;
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.tabItem:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-primary);
+}
+
+/* Active tab state styled like Todoist reference (terracotta/brand tint) */
+.tabItemActive {
+  background: var(--brand-color-light, rgba(226, 92, 67, 0.08)) !important;
+  color: var(--brand-color, #e25c43) !important;
+  font-weight: 500;
+}
+
+.tabIcon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+
+.tabItem:hover .tabIcon {
+  color: var(--text-primary);
+}
+
+.tabItemActive .tabIcon {
+  color: var(--brand-color, #e25c43) !important;
+}
+
+/* Add Team placeholder button at bottom */
+.addTeamBtn {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  cursor: pointer;
+  padding-left: 6px;
+  transition: color var(--transition-fast);
+}
+
+.addTeamBtn:hover {
+  color: var(--brand-color, #e25c43);
+}
+
+/* ==========================================================================
+   Right Content Pane
+   ========================================================================== */
+.rightPane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+  background: var(--bg-card, #ffffff);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rightPane::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.contentHeader {
+  padding: 18px 36px 14px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  background: var(--bg-card, #ffffff);
+  z-index: 10;
+}
+
+.contentTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.closeBtn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.closeBtn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+}
+
+.contentBody {
+  padding: 24px 36px 48px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.contentBody::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ==========================================================================
+   Todoist Account Sections (Matches Reference Image 1)
+   ========================================================================== */
+.settingSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sectionLabel {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sectionSubtext {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Plan Row */
+.planRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.planName {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.managePlanBtn {
+  padding: 6px 14px;
+  border-radius: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.managePlanBtn:hover {
+  background: var(--bg-hover, #f3f4f6);
+  border-color: var(--border-hover);
+}
+
+/* Photo Section */
+.photoRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.avatarLarge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--border-subtle);
+}
+
+.avatarLargeFallback {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--brand-color, #e25c43);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.photoActions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.photoButtons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnPrimaryOutline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btnPrimaryOutline:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.btnRemovePhoto {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--bg-card);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btnRemovePhoto:hover {
+  background: #fef2f2;
+}
+
+/* Name Section with 24/255 character counter */
+.inputWithCounter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 480px;
+}
+
+.textInput {
+  width: 100%;
+  height: 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.textInput:focus {
+  border-color: var(--brand-color, #e25c43);
+  box-shadow: 0 0 0 2px var(--brand-color-light, rgba(226, 92, 67, 0.12));
+}
+
+.charCounter {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: right;
+  padding-right: 4px;
+}
+
+/* Email Row */
+.emailValue {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+/* Toggle Switch (for 2FA) */
+.toggleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggleSwitch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.toggleSwitch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #d1d5db;
+  transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 22px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.toggleSwitch input:checked + .slider {
+  background-color: var(--brand-color, #e25c43);
+}
+
+.toggleSwitch input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+/* Connected Accounts Badge */
+.connectedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--bg-input, #f3f4f6);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  width: fit-content;
+  margin-top: 6px;
+}
+
+/* Password Form Expansion */
+.passwordExpandBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+  margin-top: 8px;
+  padding: 12px;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+/* Alert Banners */
+.alertSuccess {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alertError {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Theme Tab UI (Todoist / Linear aesthetic theme selector cards)
+   ========================================================================== */
+.themeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.themeCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 2px solid var(--border-subtle);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--bg-card);
+  text-align: left;
+}
+
+.themeCard:hover {
+  border-color: var(--text-muted);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.themeCardActive {
+  border-color: var(--brand-color, #e25c43);
+  box-shadow: 0 0 0 1px var(--brand-color, #e25c43), 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.themeCardPreview {
+  height: 110px;
+  padding: 10px;
+  display: flex;
+  gap: 8px;
+  position: relative;
+}
+
+.themePreviewSidebar {
+  width: 50px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 4px;
+}
+
+.themePreviewSidebarItem {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.themePreviewContent {
+  flex: 1;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.themePreviewHeader {
+  height: 8px;
+  width: 60%;
+  border-radius: 4px;
+}
+
+.themePreviewButton {
+  height: 14px;
+  width: 32px;
+  border-radius: 4px;
+  margin-top: auto;
+}
+
+.themeCardInfo {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.themeCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.themeCardName {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.themeCardDesc {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.saveButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: var(--brand-color, #e25c43);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  width: fit-content;
+}
+
+.saveButton:hover {
+  filter: brightness(0.92);
+}
+
+.saveButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .themeGrid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .modalWindow,
+  .pageWindow {
+    flex-direction: column;
+    height: 92vh;
+    max-height: none;
+  }
+
+  .leftSidebar {
+    width: 100%;
+    max-height: 180px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .tabsList {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+  }
+
+  .tabItem {
+    white-space: nowrap;
+    width: auto;
+  }
+
+  .contentHeader {
+    padding: 16px 20px;
+  }
+
+  .contentBody {
+    padding: 16px 20px 32px 20px;
+  }
+}

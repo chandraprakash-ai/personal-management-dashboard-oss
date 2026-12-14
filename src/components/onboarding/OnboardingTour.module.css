@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Real-Time In-Situ Spotlight Tour Styles
+   ========================================================================== */
+
+.tourRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none; /* Let background handle clicks or block via spotlight */
+}
+
+/* Semi-transparent click catcher outside */
+.overlayMask {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  cursor: default;
+}
+
+/* Spotlight Cutout Frame */
+.spotlightFrame {
+  position: fixed;
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.72);
+  border: 2px solid var(--brand-color, #3368A0);
+  border-radius: 10px;
+  pointer-events: auto;
+  transition: top 350ms cubic-bezier(0.16, 1, 0.3, 1),
+              left 350ms cubic-bezier(0.16, 1, 0.3, 1),
+              width 350ms cubic-bezier(0.16, 1, 0.3, 1),
+              height 350ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-radius 300ms ease;
+}
+
+/* Floating Tooltip Bubble */
+.tooltipBubble {
+  position: fixed;
+  width: 340px;
+  background: var(--bg-card, #ffffff);
+  color: var(--text-primary, #0f172a);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  pointer-events: auto;
+  z-index: 10002;
+  transition: top 350ms cubic-bezier(0.16, 1, 0.3, 1),
+              left 350ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 200ms ease,
+              transform 200ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: tooltipEnter 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes tooltipEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.tooltipHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-color, #2563eb);
+  background: var(--brand-color-light, #eff6ff);
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: var(--text-muted, #94a3b8);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 120ms ease;
+}
+
+.closeBtn:hover {
+  color: var(--text-primary, #0f172a);
+  background: var(--bg-input, #f1f5f9);
+}
+
+.tooltipTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.tooltipDesc {
+  font-size: 0.86rem;
+  color: var(--text-secondary, #475569);
+  line-height: 1.48;
+  margin: 0;
+}
+
+/* Tooltip Footer */
+.tooltipFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle, #e2e8f0);
+}
+
+.dotsRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-subtle, #cbd5e1);
+  transition: all 200ms ease;
+}
+
+.dotActive {
+  width: 16px;
+  border-radius: 9999px;
+  background: var(--brand-color, #2563eb);
+}
+
+.footerButtons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.backBtn {
+  background: none;
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  color: var(--text-secondary, #475569);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.backBtn:hover {
+  background: var(--bg-input, #f1f5f9);
+  color: var(--text-primary, #0f172a);
+}
+
+.nextBtn {
+  background: var(--brand-color, #2563eb);
+  color: #ffffff;
+  border: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  transition: all 120ms ease;
+}
+
+.nextBtn:hover {
+  background: var(--brand-color-hover, #1d4ed8);
+}

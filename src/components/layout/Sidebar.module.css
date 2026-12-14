@@ -1,0 +1,692 @@
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+  user-select: none;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collapsed {
+  width: 60px;
+}
+
+.collapsed .title,
+.collapsed .newProjectBtn span,
+.collapsed .searchInput,
+.collapsed .shortcutBadge,
+.collapsed .sectionTitle,
+.collapsed .linkText,
+.collapsed .navBadge,
+.collapsed .featureBadgeWrapper,
+.collapsed .userName,
+.collapsed .profileChevron {
+  display: none;
+}
+
+.collapsed .newProjectBtn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.collapsed .searchContainer {
+  justify-content: center;
+}
+
+.collapsed .searchIcon {
+  position: static;
+  margin: 0;
+}
+
+.collapsed .searchContainer input {
+  display: none;
+}
+
+.collapsed .brand {
+  justify-content: center;
+}
+
+.collapsed .logoButton {
+  margin: 0 auto;
+}
+
+.collapsed .navLinkLeft {
+  gap: 0;
+  justify-content: center;
+  width: 100%;
+}
+
+.collapsed .navLink {
+  justify-content: center;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.collapsed .userProfile {
+  justify-content: center;
+  padding: 6px 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.collapsed .userInfo {
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.collapsed .topSection {
+  padding: 12px 6px;
+}
+
+.collapsed .navScrollArea {
+  padding: 0 6px;
+}
+
+.topSection {
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logoButton {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  position: relative;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.interactiveLogo {
+  cursor: pointer;
+}
+
+.interactiveLogo:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: var(--border-subtle);
+}
+
+.interactiveLogo:focus-visible,
+.collapseBtn:focus-visible {
+  outline: 2px solid var(--brand-color, #3368A0);
+  outline-offset: 2px;
+}
+
+.logoSquare {
+  width: 26px;
+  height: 26px;
+  background-color: var(--text-primary);
+  border-radius: 6px;
+  position: relative;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+.logoSquare::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--bg-app);
+  border-radius: 50%;
+}
+
+.collapseIconWrapper {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--text-muted);
+  z-index: 2;
+  transition: color 0.15s ease;
+}
+
+.interactiveLogo:hover .logoSquare {
+  display: none;
+}
+
+.interactiveLogo:hover .collapseIconWrapper {
+  display: flex;
+  color: var(--text-primary);
+}
+
+.collapseBtn {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.collapseBtn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.newProjectBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.84rem;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.newProjectBtn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+.searchContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 0 30px 0 32px;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.searchInput::placeholder {
+  color: var(--text-muted);
+}
+.searchInput:focus {
+  border-color: var(--brand-color, #3368A0);
+}
+
+.navScrollArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 10px;
+}
+
+.navSection {
+  margin-bottom: 16px;
+}
+
+.navList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  font-size: 0.84rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.navLinkLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navIcon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+
+.navLink:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-primary);
+}
+
+.navLink:hover .navIcon {
+  color: var(--text-primary);
+}
+
+.navLinkActive {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-weight: 500;
+  border-color: var(--border-subtle);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.navLinkActive .navIcon {
+  color: var(--brand-color, var(--text-primary));
+}
+
+.linkText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navBadge {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.navBadgeActive {
+  background: var(--brand-color, var(--text-primary));
+  color: #ffffff;
+}
+
+.upgradeWrap {
+  padding: 0 12px 10px 12px;
+}
+
+.upgradeBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--brand-color-light, rgba(37, 99, 235, 0.1));
+  color: var(--brand-color, #2563eb);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.upgradeBtn:hover {
+  background: var(--brand-color, #2563eb);
+  color: #ffffff;
+  border-color: var(--brand-color, #2563eb);
+}
+
+.upgradeIcon {
+  flex-shrink: 0;
+}
+
+/* --- Footer User Profile Section (Todoist Popover Trigger) --- */
+.userProfileContainer {
+  position: relative;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.userQuickPanel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.quickPanelIconBtn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.quickPanelIconBtn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.unseenDot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-color, #6366f1);
+  box-shadow: 0 0 0 2px var(--bg-sidebar, #ffffff);
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 5px rgba(99, 102, 241, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+  }
+}
+
+.collapsed .userQuickPanel {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.userProfile {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.userProfile:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.userProfileActive {
+  background: var(--bg-card);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.avatarFallback {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--brand-color, #2563eb);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.userName {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userRole {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profileChevron {
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.profileChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Backdrop hidden by default on desktop */
+.backdrop {
+  display: none;
+}
+
+.mobileCloseBtn {
+  display: none;
+}
+
+/* Responsive Overrides */
+@media (max-width: 1024px) {
+  .backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  :global(.sidebar-mobile-open) .backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sidebar {
+    width: 250px !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: -250px !important;
+    height: 100vh !important;
+    z-index: 1001 !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: var(--shadow-lg) !important;
+    background: var(--bg-sidebar) !important;
+  }
+
+  :global(.sidebar-mobile-open) .sidebar {
+    transform: translateX(250px) !important;
+  }
+
+  .mobileCloseBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    padding: 6px;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mobileCloseBtn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-primary);
+  }
+
+  .collapseBtn {
+    display: none !important;
+  }
+
+  /* Force expanded layout on mobile */
+  .collapsed {
+    width: 250px !important;
+  }
+  
+  .collapsed .newProjectBtn span {
+    display: inline !important;
+  }
+
+  .collapsed .newProjectBtn {
+    width: 100% !important;
+    height: auto !important;
+    padding: 6px 14px !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+  }
+
+  .collapsed .searchContainer {
+    justify-content: flex-start !important;
+  }
+
+  .collapsed .searchIcon {
+    position: absolute !important;
+    margin: 0 !important;
+    left: 10px !important;
+  }
+
+  .collapsed .searchInput {
+    display: block !important;
+    width: 100% !important;
+    padding-left: 32px !important;
+  }
+
+  .collapsed .linkText {
+    display: inline !important;
+  }
+
+  .collapsed .navBadge {
+    display: inline !important;
+  }
+
+  .collapsed .featureBadgeWrapper {
+    display: inline-flex !important;
+  }
+
+  .collapsed .userName {
+    display: inline !important;
+  }
+
+  .collapsed .profileChevron {
+    display: inline !important;
+  }
+
+  .collapsed .brand {
+    justify-content: space-between !important;
+  }
+
+  .collapsed .logoButton {
+    margin: 0 !important;
+  }
+
+  .collapsed .navLinkLeft {
+    gap: 10px !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+  }
+
+  .collapsed .navLink {
+    justify-content: space-between !important;
+    padding: 6px 10px !important;
+  }
+
+  .collapsed .userProfile {
+    justify-content: space-between !important;
+    padding: 6px 8px !important;
+  }
+
+  .collapsed .topSection {
+    padding: 12px 14px !important;
+  }
+
+  .collapsed .navScrollArea {
+    padding: 0 10px !important;
+  }
+}

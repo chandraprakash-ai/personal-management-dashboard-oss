@@ -1,0 +1,409 @@
+/* ==========================================================================
+   ManageMe SaaS - Industry Standard Design System Tokens (Vanilla CSS)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root,
+[data-theme="default"] {
+  /* --- Core Typography --- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* --- Default Regular Palette (Clean Blue, Greys, Whites) --- */
+  --bg-app: #ffffff;
+  --bg-sidebar: #f8fafc;
+  --bg-header: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-input: #f1f5f9;
+  --bg-body: #ffffff;
+
+  /* --- Blue & Accents --- */
+  --brand-color: #2563eb;
+  --brand-color-light: #eff6ff;
+  --brand-color-hover: #1d4ed8;
+  --accent-indigo: #2563eb;
+  --accent-primary: #2563eb;
+  --accent-secondary: #0ea5e9;
+  --accent-cyan: #06b6d4;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+
+  /* --- Greys: Text & Content Colors --- */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* --- Greys: Border & Separators --- */
+  --border-subtle: #e2e8f0;
+  --border-card: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --border-accent: #2563eb;
+
+  /* --- Glow & Shadow Effects --- */
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+
+  /* --- Border Radii --- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* --- Transitions & Springs --- */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Theme: Classic Steel & Alabaster (Collection Theme)
+   ========================================================================== */
+[data-theme="classic-steel"] {
+  --bg-app: #FFFFFF;
+  --bg-sidebar: #F2EFE7;
+  --bg-header: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F9F8F5;
+  --bg-elevated: #ffffff;
+  --bg-input: #e6e2d8;
+  --bg-body: #FFFFFF;
+
+  /* Brand & Accents (#3368A0, #66A3BF, #C8DFDB, #F2EFE7) */
+  --brand-color: #3368A0;
+  --brand-color-light: #C8DFDB;
+  --brand-color-hover: #275382;
+  --accent-indigo: #3368A0;
+  --accent-primary: #3368A0;
+  --accent-secondary: #66A3BF;
+  --accent-mist: #C8DFDB;
+  --accent-canvas: #F2EFE7;
+  --accent-violet: #547b9d;
+  --accent-cyan: #66A3BF;
+  --accent-emerald: #5b9e91;
+  --accent-amber: #d97706;
+  --accent-rose: #be4b5e;
+
+  /* Text & Content Colors */
+  --text-primary: #1A2B3C;
+  --text-secondary: #4A5B6C;
+  --text-muted: #7D8E9E;
+  --text-inverse: #ffffff;
+
+  /* Border & Separators */
+  --border-subtle: #EAE5DB;
+  --border-card: #EAE5DB;
+  --border-hover: #C8DFDB;
+  --border-accent: #3368A0;
+
+  --shadow-sm: 0 1px 2px 0 rgba(51, 104, 160, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(51, 104, 160, 0.08), 0 2px 4px -1px rgba(51, 104, 160, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(51, 104, 160, 0.1), 0 4px 6px -2px rgba(51, 104, 160, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(51, 104, 160, 0.1), 0 10px 10px -5px rgba(51, 104, 160, 0.04);
+}
+
+/* ==========================================================================
+   Theme: Warm Paper & Terracotta (Todoist & editorial inspired)
+   ========================================================================== */
+[data-theme="warm-terracotta"] {
+  --bg-app: #faf8f5;
+  --bg-sidebar: #f5f2eb;
+  --bg-header: #faf8f5;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fbf9f6;
+  --bg-elevated: #ffffff;
+  --bg-input: #ede8df;
+  --bg-body: #f5f2eb;
+
+  /* Brand Accent: Warm Terracotta / Coral */
+  --brand-color: #e25c43;
+  --brand-color-light: #fbeee9;
+  --brand-color-hover: #c94c34;
+  --accent-indigo: #e25c43;
+  --accent-amber: #d97706;
+
+  /* Warm Typography */
+  --text-primary: #25221e;
+  --text-secondary: #5e584f;
+  --text-muted: #8c8275;
+  --text-inverse: #ffffff;
+
+  /* Warm Borders & Surfaces */
+  --border-subtle: #eee9e0;
+  --border-card: #ede7dc;
+  --border-hover: #dfd9cc;
+  --border-accent: #e25c43;
+
+  --shadow-sm: 0 1px 2px 0 rgba(45, 35, 25, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(45, 35, 25, 0.07), 0 2px 4px -1px rgba(45, 35, 25, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(45, 35, 25, 0.09), 0 4px 6px -2px rgba(45, 35, 25, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(45, 35, 25, 0.09), 0 10px 10px -5px rgba(45, 35, 25, 0.04);
+}
+
+/* ==========================================================================
+   Theme: Warm Amber & Espresso (Linear warm & artisanal inspired)
+   ========================================================================== */
+[data-theme="warm-amber"] {
+  --bg-app: #fdfbf7;
+  --bg-sidebar: #f8f5ee;
+  --bg-header: #fdfbf7;
+  --bg-card: #ffffff;
+  --bg-card-hover: #faf7f0;
+  --bg-elevated: #ffffff;
+  --bg-input: #eeeae0;
+  --bg-body: #f8f5ee;
+
+  /* Brand Accent: Golden Warm Amber */
+  --brand-color: #d97706;
+  --brand-color-light: #fef3c7;
+  --brand-color-hover: #b45309;
+  --accent-indigo: #d97706;
+  --accent-amber: #d97706;
+
+  /* Rich Warm Espresso Typography */
+  --text-primary: #1e1b18;
+  --text-secondary: #554d44;
+  --text-muted: #82786d;
+  --text-inverse: #ffffff;
+
+  /* Warm Sandstone Borders */
+  --border-subtle: #ece7de;
+  --border-card: #eae4d7;
+  --border-hover: #ded6c8;
+  --border-accent: #d97706;
+
+  --shadow-sm: 0 1px 2px 0 rgba(30, 27, 24, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(30, 27, 24, 0.07), 0 2px 4px -1px rgba(30, 27, 24, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(30, 27, 24, 0.09), 0 4px 6px -2px rgba(30, 27, 24, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(30, 27, 24, 0.09), 0 10px 10px -5px rgba(30, 27, 24, 0.04);
+}
+
+/* ==========================================================================
+   Theme: Forest Green & Cream (Prentus inspired)
+   ========================================================================== */
+[data-theme="prentus-green"] {
+  --bg-app: #f9f8f4;
+  --bg-sidebar: #f3eee6;
+  --bg-header: #f9f8f4;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fcfbf9;
+  --bg-elevated: #ffffff;
+  --bg-input: #ebe5dc;
+  --bg-body: #f3eee6;
+
+  /* Brand Accent: Deep Forest Green */
+  --brand-color: #0f5d47;
+  --brand-color-light: #e6f2ef;
+  --brand-color-hover: #0a4635;
+  --accent-indigo: #0f5d47;
+  --accent-emerald: #10b981;
+
+  /* Deep Green/Black Typography */
+  --text-primary: #162a22;
+  --text-secondary: #3b4d45;
+  --text-muted: #73827b;
+  --text-inverse: #ffffff;
+
+  /* Cream Borders */
+  --border-subtle: #e5e1d8;
+  --border-card: #e5e1d8;
+  --border-hover: #d1ccbd;
+  --border-accent: #0f5d47;
+
+  --shadow-sm: 0 1px 2px 0 rgba(22, 42, 34, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(22, 42, 34, 0.07), 0 2px 4px -1px rgba(22, 42, 34, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(22, 42, 34, 0.09), 0 4px 6px -2px rgba(22, 42, 34, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(22, 42, 34, 0.09), 0 10px 10px -5px rgba(22, 42, 34, 0.04);
+}
+
+/* ==========================================================================
+   Theme: Ocean Sapphire & Slate (Professional Clean Blue)
+   ========================================================================== */
+[data-theme="ocean-sapphire"] {
+  --bg-app: #f8fafc;
+  --bg-sidebar: #f1f5f9;
+  --bg-header: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fdfdfe;
+  --bg-elevated: #ffffff;
+  --bg-input: #e2e8f0;
+  --bg-body: #f1f5f9;
+
+  /* Brand Accent: Sapphire Blue (Tailwind Sky 700) */
+  --brand-color: #0369a1;
+  --brand-color-light: #e0f2fe;
+  --brand-color-hover: #075985;
+  --accent-indigo: #0369a1;
+  --accent-cyan: #0284c7;
+
+  /* Clean Slate Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Slate Borders */
+  --border-subtle: #e2e8f0;
+  --border-card: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --border-accent: #0369a1;
+
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.09), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.09), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+}
+
+/* ==========================================================================
+   Theme: Midnight Slate (Dark)
+   ========================================================================== */
+[data-theme="midnight-dark"] {
+  --bg-app: #0b1120;
+  --bg-sidebar: #0f172a;
+  --bg-header: #0f172a;
+  --bg-card: #111827;
+  --bg-card-hover: #1e293b;
+  --bg-elevated: #1e293b;
+  --bg-input: #1e293b;
+  --bg-body: #0b1120;
+
+  --brand-color: #3b82f6;
+  --brand-color-light: rgba(59, 130, 246, 0.16);
+  --brand-color-hover: #2563eb;
+  --accent-indigo: #3b82f6;
+  --accent-primary: #3b82f6;
+  --accent-secondary: #38bdf8;
+  --accent-cyan: #22d3ee;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #0f172a;
+
+  --border-subtle: #1e293b;
+  --border-card: #1e293b;
+  --border-hover: #334155;
+  --border-accent: #3b82f6;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.45), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.35);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   Theme: Obsidian Carbon (Dark)
+   ========================================================================== */
+[data-theme="obsidian-dark"] {
+  --bg-app: #09090b;
+  --bg-sidebar: #111114;
+  --bg-header: #111114;
+  --bg-card: #18181b;
+  --bg-card-hover: #27272a;
+  --bg-elevated: #27272a;
+  --bg-input: #27272a;
+  --bg-body: #09090b;
+
+  --brand-color: #6366f1;
+  --brand-color-light: rgba(99, 102, 241, 0.18);
+  --brand-color-hover: #4f46e5;
+  --accent-indigo: #6366f1;
+  --accent-primary: #6366f1;
+  --accent-secondary: #818cf8;
+  --accent-cyan: #22d3ee;
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-inverse: #09090b;
+
+  --border-subtle: #27272a;
+  --border-card: #27272a;
+  --border-hover: #3f3f46;
+  --border-accent: #6366f1;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.55), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.65), 0 10px 10px -5px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   Theme: Deep Forest (Dark)
+   ========================================================================== */
+[data-theme="forest-dark"] {
+  --bg-app: #08120e;
+  --bg-sidebar: #0d1b16;
+  --bg-header: #0d1b16;
+  --bg-card: #11241d;
+  --bg-card-hover: #183228;
+  --bg-elevated: #183228;
+  --bg-input: #183228;
+  --bg-body: #08120e;
+
+  --brand-color: #10b981;
+  --brand-color-light: rgba(16, 185, 129, 0.16);
+  --brand-color-hover: #059669;
+  --accent-indigo: #10b981;
+  --accent-primary: #10b981;
+  --accent-secondary: #34d399;
+  --accent-cyan: #2dd4bf;
+
+  --text-primary: #ecfdf5;
+  --text-secondary: #a7f3d0;
+  --text-muted: #6ee7b7;
+  --text-inverse: #08120e;
+
+  --border-subtle: #1a332a;
+  --border-card: #1a332a;
+  --border-hover: #274c3e;
+  --border-accent: #10b981;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.55), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.65), 0 10px 10px -5px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   Theme: Espresso Noir (Dark)
+   ========================================================================== */
+[data-theme="amber-dark"] {
+  --bg-app: #120f0d;
+  --bg-sidebar: #1a1512;
+  --bg-header: #1a1512;
+  --bg-card: #1f1916;
+  --bg-card-hover: #2c241f;
+  --bg-elevated: #2c241f;
+  --bg-input: #2c241f;
+  --bg-body: #120f0d;
+
+  --brand-color: #f59e0b;
+  --brand-color-light: rgba(245, 158, 11, 0.16);
+  --brand-color-hover: #d97706;
+  --accent-indigo: #f59e0b;
+  --accent-primary: #f59e0b;
+  --accent-secondary: #fbbf24;
+  --accent-cyan: #f59e0b;
+
+  --text-primary: #faf5f0;
+  --text-secondary: #d6ccc2;
+  --text-muted: #9c8f84;
+  --text-inverse: #120f0d;
+
+  --border-subtle: #2d241e;
+  --border-card: #2d241e;
+  --border-hover: #42352c;
+  --border-accent: #f59e0b;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.55), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.65), 0 10px 10px -5px rgba(0, 0, 0, 0.45);
+}

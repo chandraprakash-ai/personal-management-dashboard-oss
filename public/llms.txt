@@ -1,0 +1,24 @@
+# ManageMe
+> ManageMe is an all-in-one personal management SaaS dashboard designed for job seekers, developers, students, and freelancers. It centralizes job application tracking, tailored resume versioning, project portfolio management, and secure document storage into a single intelligent workspace. Built to solve the chaos of modern career growth.
+
+Welcome to the ManageMe llms.txt file. This file provides AI agents, search assistants, and LLMs with a structured overview of the ManageMe platform, its core features, and its navigational structure.
+
+## Platform Overview
+ManageMe replaces messy spreadsheets with a visual, secure, and highly organized environment. It uniquely allows users to directly link specific uploaded resumes to individual job applications, preventing version confusion. It also provides developers and freelancers with a dedicated project portfolio CMS to manage live links, repositories, tech stacks, and credentials, as well as specialized tags for university students separating "On-Campus" from "Off-Campus" placement drives.
+
+## Core Pages
+- [Home](https://managemehub.app/): The landing page detailing core features, user personas (job seekers, developers, students, freelancers), FAQ, and the value proposition of a unified workspace.
+- [Dashboard](https://managemehub.app/dashboard): The central authenticated hub providing a high-level summary of active applications, upcoming interviews, and recent vault uploads.
+- [Jobs Tracker](https://managemehub.app/jobs): A comprehensive tracking system to monitor job applications across stages (Applied, Interviewing, Offered, Rejected). Includes salary tracking, interview dates, and custom notes.
+- [Resumes](https://managemehub.app/resumes): A versioned resume manager. Users can upload multiple PDF resumes, store them securely in the cloud, and link them directly to specific job applications in the Jobs Tracker.
+- [Projects](https://managemehub.app/projects): A portfolio CMS for developers and freelancers. Safely store live deployment links, repository URLs, and test demo credentials. Users can also track all tools, platforms, and third-party services used in a project, along with the specific account names or emails tied to those services.
+- [Secure Vault](https://managemehub.app/vault): An encrypted, RLS-protected cloud storage folder for sensitive career documents such as offer letters, ID proofs, and certifications.
+
+## Resources & Guides
+- [Full Documentation (llms-full.txt)](https://managemehub.app/llms-full.txt): Complete in-depth documentation, architecture specifications, security model, and feature breakdowns for AI agents and LLMs.
+- [Playbook](https://managemehub.app/playbook): The ManageMe Playbook featuring tactical plays, actionable workflows, technical deep-dives, and career advantages.
+
+## Legal & Support
+- [Privacy Policy](https://managemehub.app/privacy): Information on how we handle user data, secure Vault files, and maintain strict Row Level Security (RLS) in our database.
+- [Terms of Service](https://managemehub.app/terms): Our terms of service agreement.
+- [Help Center](https://managemehub.app/help): Contact, support information, and technical assistance.

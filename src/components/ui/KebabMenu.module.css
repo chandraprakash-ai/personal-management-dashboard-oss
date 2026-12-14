@@ -1,0 +1,148 @@
+.menuContainer {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px;
+  z-index: 100;
+}
+
+.inlineContainer {
+  position: relative;
+  top: auto;
+  right: auto;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  z-index: 100;
+}
+
+.kebabBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  border: none;
+}
+
+.kebabBtn:hover, .btnActive {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-primary);
+}
+
+.dropdownMenu {
+  position: absolute;
+  width: 180px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 150;
+  animation: menuFadeIn 0.15s ease-out;
+}
+
+/* Pseudo-element hover bridge to bridge the gap between button and menu */
+.dropdownMenu::before {
+  content: '';
+  position: absolute;
+  background: transparent;
+}
+
+.alignBottomLeft {
+  top: calc(100% + 4px);
+  right: 0;
+  left: auto;
+}
+
+.alignBottomLeft::before {
+  top: -8px;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  height: 12px;
+  width: 100%;
+}
+
+.alignBottomRight {
+  top: calc(100% + 4px);
+  left: 0;
+  right: auto;
+}
+
+.alignBottomRight::before {
+  top: -8px;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  height: 12px;
+  width: 100%;
+}
+
+.alignRightSide {
+  top: 0;
+  left: 100%;
+  margin-left: 8px;
+}
+
+.alignRightSide::before {
+  left: -20px;
+}
+
+.alignLeftSide {
+  right: 100%;
+  margin-right: 8px;
+}
+
+.alignLeftSide::before {
+  right: -20px;
+}
+
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.dropdownItem:hover {
+  background: #f3f4f6;
+}
+
+.dangerItem {
+  color: #dc2626;
+}
+
+.dangerItem:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 4px 0;
+}

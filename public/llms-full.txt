@@ -1,0 +1,133 @@
+# ManageMe — Full Documentation & AI Context
+
+> ManageMe is an all-in-one personal management SaaS dashboard designed for job seekers, developers, students, and freelancers. It centralizes job application tracking, tailored resume versioning, project portfolio management, and secure document storage into a single intelligent workspace. Built to eliminate career management chaos.
+
+---
+
+## 1. Product Overview & Core Philosophy
+
+Job hunting, technical career growth, and freelance management in the modern era are fragmented across spreadsheets, disparate cloud drives, and lost bookmarks. Candidates often apply to dozens or hundreds of positions with tailored resumes, only to forget which resume version was submitted to which company when an interview invite arrives.
+
+ManageMe provides a unified, highly secure, and visually intuitive platform that bridges these workflows:
+1. **Resume-to-Job Linking**: Directly attach specific uploaded resumes to individual job applications, creating an auditable history of which resume variant was sent where.
+2. **Campus & Off-Campus Differentiation**: Specially designed tags for university students separating on-campus placement drives from off-campus job applications.
+3. **Developer & Freelancer Project CMS**: A central repository for side projects, live demo URLs, source code repositories, tech stacks, and secure staging credentials.
+4. **Encrypted Career Vault**: A private document storage vault protected by Row-Level Security (RLS) for confidential documents like offer letters, contracts, and transcripts.
+
+---
+
+## 2. Core Modules & Features
+
+### 2.1 Jobs Tracker (`/jobs`)
+A visual pipeline to organize and monitor applications through every hiring stage:
+- **Status Pipeline**: Stages include *Applied*, *Interviewing*, *Offered*, and *Rejected*.
+- **Application Metadata**: Track company name, job title, job URL, job description, application date, compensation/salary ranges, and custom interview notes.
+- **Placement Tagging**: Easily categorize roles as **On-Campus** or **Off-Campus**, complete with college-specific placement metrics.
+- **Resume Association**: Pick from your uploaded resume catalog so you never second-guess which CV version an interviewer is reviewing.
+- **Interview Scheduling**: Keep track of upcoming technical, HR, and behavioral interview dates.
+
+### 2.2 Resume Manager (`/resumes`)
+A version-controlled resume hub for candidates with tailored profiles (e.g., Frontend, Fullstack, DevOps, Data):
+- **Cloud Uploads**: Upload multiple PDF resumes securely stored in encrypted cloud storage.
+- **Usage History Modal**: Click on any resume to see a complete log of all jobs it has been attached to and current application statuses.
+- **Primary & Role Badges**: Set a default resume and tag variants with specific skill sets.
+- **Quick Download & Preview**: In-browser preview and instant download links for rapid application workflows.
+
+### 2.3 Developer Project Portfolio CMS (`/projects`)
+A project organizer tailored for software engineers, designers, and freelance builders:
+- **Repository & Deployment Links**: Store GitHub/GitLab links alongside live production and staging URLs.
+- **Tech Stack Catalog**: Document the programming languages, frameworks, APIs, and databases used in each project.
+- **Credentials & Demo Accounts**: Securely record demo credentials, test logins, or sandbox API keys needed when showcasing prototypes to recruiters or clients.
+- **Account & Service Mapping**: Track which third-party cloud services (AWS, Vercel, Supabase, Cloudinary) and email accounts are associated with each project.
+
+### 2.4 Secure Career Vault (`/vault`)
+A document safe for sensitive professional records:
+- **Categorized Storage**: Organize offer letters, government IDs, recommendation letters, certificates, transcripts, and tax forms.
+- **Zero Public Exposure**: Files are stored with authenticated access signatures and protected by PostgreSQL Row-Level Security (RLS).
+- **Instant Search & Retrieval**: Search files by category, name, or upload date.
+
+### 2.5 Dashboard & Overview (`/dashboard`)
+The central mission control for daily productivity:
+- **Application Metrics**: Total applications, response rate, active interview pipeline, and offer status counts.
+- **Upcoming Schedule**: Real-time notifications for scheduled interviews and follow-up deadlines.
+- **Quick Actions**: One-click creation of jobs, resumes, projects, and vault items.
+
+### 2.6 Settings & Data Sovereignty (`/settings`)
+User preferences and complete control over personal data:
+- **Profile Management**: Customize display name, avatar, and contact preferences.
+- **Data Export**: Export your complete job history, project catalog, and notes.
+- **Account Deletion**: Instant and irreversible purge of all user data and uploaded assets upon request.
+
+---
+
+## 3. Target Audiences & Use Cases
+
+### 3.1 Active Job Seekers
+- **Challenge**: Sending 10–30 tailored applications weekly leads to confusion when recruiters call.
+- **Solution**: ManageMe logs the exact date, compensation, job description snippet, and linked resume version for instant recall during phone screens.
+
+### 3.2 Developers & Tech Builders
+- **Challenge**: Managing dozens of side projects, losing demo credentials, forgetting which API key belongs to which project.
+- **Solution**: ManageMe acts as a personal project CMS to record architectures, repositories, live URLs, and test demo logins.
+
+### 3.3 Final-Year University Students
+- **Challenge**: Handling high-intensity campus placement drives simultaneously with off-campus tech applications.
+- **Solution**: ManageMe provides dedicated "On-Campus" tags, college placement interview rounds tracking, and resume version targeting.
+
+### 3.4 Freelancers & Contractors
+- **Challenge**: Juggling distinct client deliverables, client accounts, staging links, and invoices.
+- **Solution**: Organize client projects, track associated third-party services, store contracts in the Vault, and monitor milestones.
+
+---
+
+## 4. Technical Architecture & Engineering Standards
+
+- **Frontend Framework**: Next.js 16 (App Router) with React 19 and TypeScript.
+- **Styling Architecture**: Native Vanilla CSS Modules with a custom tokenized design system (`tokens.css`).
+- **Database & Backend**: Supabase (PostgreSQL) with strict Row-Level Security (RLS) policies guaranteeing total user isolation.
+- **Authentication**: Supabase Auth (Secure Sessions, OAuth, and Email Magic Links).
+- **Asset Storage**: Cloudinary (Authenticated and Signed Private Assets).
+- **Observability & Analytics**: PostHog (privacy-centric product analytics) and Sentry (real-time error tracking and telemetry).
+- **Deployment & Edge Infrastructure**: Vercel Global Edge Network with SSL/TLS encryption.
+
+---
+
+## 5. Security & Privacy Architecture
+
+- **Row Level Security (RLS)**: Database tables enforce RLS so that users can strictly query and mutate only records matching their authenticated `auth.uid()`.
+- **Private Asset Delivery**: Documents uploaded to the Vault or Resume Manager are not indexed by public search engines and require authenticated short-lived signed tokens.
+- **No AI Training on User Resumes**: User documents, resumes, notes, and credentials are never sold or used to train third-party AI models.
+
+---
+
+## 6. Complete Site URL Index
+
+| Page | URL | Purpose |
+|---|---|---|
+| **Landing Page** | `https://managemehub.app/` | Product overview, feature showcases, use cases, FAQ. |
+| **Authentication** | `https://managemehub.app/login` | Secure sign-in and account registration. |
+| **Dashboard** | `https://managemehub.app/dashboard` | Main metrics hub and activity feed. |
+| **Jobs Tracker** | `https://managemehub.app/jobs` | Visual pipeline for job applications and interviews. |
+| **Resume Manager** | `https://managemehub.app/resumes` | Versioned CV storage and job linking. |
+| **Project CMS** | `https://managemehub.app/projects` | Developer project links, credentials, and tech stack organizer. |
+| **Secure Vault** | `https://managemehub.app/vault` | Encrypted career document storage. |
+| **Playbook** | `https://managemehub.app/playbook` | Tactical plays, architecture deep dives, and career advantage workflows. |
+| **Help Center** | `https://managemehub.app/help` | Support guides, contact modal, and documentation. |
+| **Privacy Policy** | `https://managemehub.app/privacy` | Privacy guarantees, data collection disclosure, and security. |
+| **Terms of Service** | `https://managemehub.app/terms` | Terms of service and usage guidelines. |
+
+---
+
+## 7. Frequently Asked Questions (FAQ)
+
+**Q: Is ManageMe free?**  
+A: Yes. ManageMe offers a 100% free tier that includes up to 50 job applications, 3 linked resumes, full project CMS features, and Vault access.
+
+**Q: How does Resume-to-Job linking work?**  
+A: When creating or updating a job application, you choose which resume variant from your uploaded collection was used. ManageMe logs this association permanently so you can review it at any time.
+
+**Q: Can I use ManageMe for university campus placements?**  
+A: Yes. ManageMe features dedicated placement tags allowing students to distinguish campus recruitment drives from external applications.
+
+**Q: Is my data private?**  
+A: Yes. All data is scoped to your user ID with Supabase Row Level Security (RLS). File uploads are stored as authenticated private assets on Cloudinary and never made publicly crawlable.

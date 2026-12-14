@@ -1,0 +1,26 @@
+/* HUMANS.TXT */
+/* humanstxt.org */
+
+/* TEAM */
+  Developer & Designer: Chandraprakash Prajapati
+  Site: https://unaced.vercel.app
+  Social: https://instagram.com/chandraprakashcreates
+  Github: https://github.com/Chandraprakash-ai
+  Location: India
+
+/* TECHNOLOGY COLOPHON */
+  Framework:   Next.js 16 (App Router)
+  UI Library:  React 19
+  Language:    TypeScript
+  Styling:     Vanilla CSS Modules
+  Database:    Supabase (PostgreSQL + RLS)
+  Auth:        Supabase Auth
+  Storage:     Cloudinary (Authenticated Assets)
+  Analytics:   PostHog
+  Monitoring:  Sentry
+  Hosting:     Vercel
+
+/* SITE */
+  Last update: 2026
+  Standards:   HTML5, CSS3, TypeScript
+  Software:    ManageMe (https://managemehub.app)

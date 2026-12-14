@@ -1,0 +1,671 @@
+.pageWrapper {
+  min-height: 100vh;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Top Studio Bar --- */
+.topBar {
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.topBarLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logoTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.studioBadge {
+  background: linear-gradient(135deg, #3368A0, #66A3BF);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.mainHeading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.topBarPalette {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0f172a;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid #334155;
+}
+
+.swatchDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.swatchLabel {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-left: 4px;
+  font-family: monospace;
+}
+
+.topBarRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.viewModeToggle {
+  display: flex;
+  background: #0f172a;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+.modeBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+  border-radius: 6px;
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.modeBtnActive {
+  background: #334155;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  text-decoration: none;
+  transition: all 150ms ease;
+}
+
+.backLink:hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+/* --- Presets Bar --- */
+.presetsSection {
+  background: #182234;
+  border-bottom: 1px solid #334155;
+  padding: 16px 28px;
+}
+
+.presetsSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.presetsTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.presetsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.presetCard {
+  background: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.presetCard:hover {
+  border-color: #66A3BF;
+  transform: translateY(-2px);
+}
+
+.presetCardActive {
+  border-color: #66A3BF;
+  background: #142036;
+  box-shadow: 0 0 0 1px #66A3BF, 0 6px 16px rgba(51, 104, 160, 0.3);
+}
+
+.presetCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.presetName {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.recommendedTag {
+  background: #3368A0;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.presetMiniPreview {
+  display: flex;
+  height: 28px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.previewSidebarPart {
+  width: 28%;
+  height: 100%;
+}
+
+.previewCanvasPart {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewCardPill {
+  width: 70%;
+  height: 14px;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.presetDesc {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+.presetHexBadges {
+  display: flex;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-family: monospace;
+  color: #cbd5e1;
+}
+
+.hexBadgeItem {
+  background: #1e293b;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid #334155;
+}
+
+/* --- Main Workbench Canvas Area --- */
+.workbench {
+  flex: 1;
+  padding: 24px 28px 48px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --- Sandbox Container (Isolated Mock Dashboard) --- */
+.sandboxContainer {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  display: flex;
+  min-height: 720px;
+  transition: all 250ms ease;
+}
+
+/* Mock Sidebar */
+.mockSidebar {
+  width: 250px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid;
+  padding: 18px 14px;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.mockLogo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  margin-bottom: 16px;
+}
+
+.mockLogoIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.mockLogoText {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mockNavList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.mockNavItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.mockNavItemActive {
+  font-weight: 600;
+}
+
+.mockNavBadge {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 9999px;
+}
+
+.mockSidebarFooter {
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mockUserAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.mockUserName {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mockUserRole {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+/* Mock Main Area */
+.mockMainArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: background-color 200ms ease;
+}
+
+/* Mock Header */
+.mockHeader {
+  height: 56px;
+  border-bottom: 1px solid;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.mockHeaderSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid;
+  width: 260px;
+  font-size: 0.82rem;
+}
+
+.mockHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mockButtonPrimary {
+  padding: 7px 14px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.mockButtonPrimary:hover {
+  opacity: 0.9;
+}
+
+.mockButtonSecondary {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid;
+  cursor: pointer;
+  background: transparent;
+}
+
+/* Mock Content Body */
+.mockContentBody {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mockPageTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mockPageHeading {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.mockPageSubheading {
+  font-size: 0.86rem;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+/* Callout Box Test Component */
+.mockCalloutBox {
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid;
+}
+
+.mockCalloutIcon {
+  margin-top: 2px;
+}
+
+.mockCalloutTitle {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.mockCalloutText {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+/* Stat Cards Grid */
+.mockStatGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.mockStatCard {
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 180ms ease;
+}
+
+.mockStatCard:hover {
+  transform: translateY(-2px);
+}
+
+.mockStatHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.mockStatNumber {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mockStatBadge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+/* Job Table Mock */
+.mockTableCard {
+  border-radius: 12px;
+  border: 1px solid;
+  overflow: hidden;
+}
+
+.mockTableHeader {
+  padding: 14px 18px;
+  border-bottom: 1px solid;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mockTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.mockTable th {
+  text-align: left;
+  padding: 10px 18px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  border-bottom: 1px solid;
+}
+
+.mockTable td {
+  padding: 12px 18px;
+  border-bottom: 1px solid;
+}
+
+.mockPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+/* --- Comparison Grid View --- */
+.comparisonGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.comparisonItem {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #334155;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+}
+
+.comparisonItemHeader {
+  background: #1e293b;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #334155;
+}
+
+.comparisonItemTitle {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #f8fafc;
+}
+
+.comparisonItemBody {
+  height: 380px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+}
+
+/* --- Action Bottom Bar --- */
+.actionBottomBar {
+  margin-top: 32px;
+  background: #182234;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.codeSnippetBox {
+  flex: 1;
+  background: #0b1120;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.copyCodeBtn {
+  background: #3368A0;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 150ms ease;
+  flex-shrink: 0;
+}
+
+.copyCodeBtn:hover {
+  background: #285382;
+}
